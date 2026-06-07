@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>祝庞思佳六一快乐 🎈</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 50%, #fbc2eb 100%);
+    font-family: 'Segoe UI', 'PingFang SC', sans-serif;
+    overflow: hidden;
+  }
+  /* 飘落气球/星星 */
+  .confetti {
+    position: fixed;
+    top: -10px;
+    font-size: 24px;
+    animation: fall linear forwards;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0.3; }
+  }
+
+  .container {
+    text-align: center;
+    animation: fadeIn 1.5s ease;
+    z-index: 1;
+    position: relative;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(6px);
+    padding: 50px 70px;
+    border-radius: 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  }
+
+  .heart {
+    position: relative;
+    width: 160px;
+    height: 140px;
+    margin: 10px auto 20px;
+    animation: pulse 1.2s infinite ease-in-out;
+  }
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    left: 80px;
+    top: 0;
+    width: 80px;
+    height: 130px;
+    background: #ff6b81;
+    border-radius: 80px 80px 0 0;
+    transform-origin: left bottom;
+    transform: rotate(-45deg);
+  }
+  .heart::after {
+    left: 0;
+    transform-origin: right bottom;
+    transform: rotate(45deg);
+  }
+
+  .title {
+    margin-top: 20px;
+    color: #d6304a;
+    font-size: 32px;
+    font-weight: bold;
+    text-shadow: 0 2px 8px rgba(255,255,255,0.6);
+  }
+  .name {
+    color: #e8435e;
+    font-size: 42px;
+    font-weight: 900;
+    margin: 10px 0;
+    text-shadow: 0 2px 12px rgba(255,107,129,0.3);
+  }
+  .wish {
+    color: #5f27cd;
+    font-size: 22px;
+    margin-top: 8px;
+    letter-spacing: 4px;
+  }
+  .emoji-line {
+    font-size: 28px;
+    margin-top: 20px;
+    letter-spacing: 10px;
+    animation: float 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%   { transform: scale(1); }
+    25%  { transform: scale(1.10); }
+    50%  { transform: scale(1); }
+    75%  { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="heart"></div>
+  <div class="title">🎉 祝</div>
+  <div class="name">庞思佳</div>
+  <div class="wish">🌟 六一儿童节快乐 🌟</div>
+  <div class="emoji-line">🎈 🍭 🧸 🎠 🎀</div>
+</div>
+
+<script>
+// 飘落装饰
+const emojis = ['🎈', '⭐', '🦋', '🌈', '🎁', '💖', '🍬', '✨'];
+for (let i = 0; i < 30; i++) {
+  const el = document.createElement('div');
+  el.className = 'confetti';
+  el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = (14 + Math.random() * 20) + 'px';
+  el.style.animationDuration = (4 + Math.random() * 6) + 's';
+  el.style.animationDelay = (Math.random() * 8) + 's';
+  document.body.appendChild(el);
+}
+</script>
+
+</body>
+</html>
